@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON</title>
+</head>
+<body>
+
+    <p id="demo"></p>
+    <div id="todoData"></div>
+    <script>
+        let json1="subi";
+        let json2=89;
+        let json3=true;
+        let json4=[4,5,6,9];
+        let json5 = 
+        {
+            "name":"subi",
+            "age":21
+        }
+        let json6=
+        `[
+            {
+                "name":"Subi",
+                "age":21
+            },
+            {
+                "name":"Sam",
+                "age":26
+            }
+        ]`
+        console.log(json6);
+        let parsed = JSON.parse(json6)
+        console.log(parsed)
+        console.log(parsed[1])
+        console.log(parsed[1].age)
+        //converting into javascript object into string
+        console.log(JSON.stringify(parsed))
+
+        const myJSON = '{"name":"John", "age":30, "cars":["Ford", "BMW", "Fiat"]}';
+        const obj = JSON.parse(myJSON);
+        console.log(obj);
+        console.log(obj.cars);
+        console.log(obj.cars[0]);
+
+        let text = "";
+        for(let i in obj.cars){
+            text+=obj.cars[i]+" ";
+        }
+        console.log(text);
+
+        // fetch('https://official-joke-api.appspot.com/jokes/programming/random')
+        // .then((res)=>res.json())
+        // .then((msg)=>console.log(msg[0].setup,msg[0].punchline))
+        // .catch((err)=>console.log(err))
+
+        // fetch('https://poetrydb.org/title/Ozymandias/lines.json')
+        // .then(console.log((res)=>res.json()))
+        // .then((msg)=>console.log(msg[0].setup,msg[0].punchline))
+        // .catch((err)=>console.log(err))
+
+
+        // fetch('https://jsonplaceholder.typicode.com/todos/1')
+        // .then(response => response.json())
+        // .then(json => console.log(json))
+        // .catch((err)=>console.log(err))
+
+        const todoDataElement = document.getElementById("todoData");
+        const apiUrl = 'https://jsonplaceholder.typicode.com/todos/1';
+        fetch(apiUrl)
+        .then(response =>{
+            if(!response.ok){
+                throw new Error(response.status)
+            }
+            return response.json();
+        })
+        .then(data=>{
+            todoDataElement.innerHTML = `<h2>To do details </h2>
+            <p><strong>UserId : </strong>${data.userId}</p>
+            <p><strong>Title : </strong>${data.title}</p>
+            <p><strong>Completed : </strong>${data.completed}</p>`
+            console.log(data)
+        })
+        .catch(error=>{
+            console.log(error)
+        })
+        </script>
+</body>
+</html>

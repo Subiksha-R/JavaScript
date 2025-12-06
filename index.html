@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <script>
+
+        // variables
+        let a = 10;
+        a =90;
+        //let a =100;
+        console.log("a"+a);
+        var b =90;
+        b=100;
+        var b =800;
+        console.log("b"+b);
+        let myarr1=[67,87,789,53,98];
+        //acending oder
+        let asc = myarr1.sort((a,b)=>{
+            return a-b;
+        })
+        console.log(asc);
+
+        //for loop
+        let myarr=[67,87,789,53];
+
+        myarr.forEach((value)=>{
+            console.log(value);
+        })
+
+        console.log("-----------------------------------")
+        for(let i of myarr){
+            console.log(i);
+        }
+        console.log("-----------------------------------")
+        //name first letter capitalize whole array
+        let myArray = [ 
+        {id: 901, name: "john"}, 
+        {id: 902, name: "sara"}, 
+        {id: 903, name: "domnic"}, 
+        {id: 904, name: "bravo"} 
+        ];
+
+
+        let modified_users=myArray.map((user)=>({
+                    name:user.name.charAt(0).toUpperCase()+user.name.slice(1),
+                    id:user.id
+        }));
+        console.log(modified_users)           
+            
+        console.log("---------------------------------")  
+        //name first letter capitalize in new array 
+        const users2=myArray.map(user=>{
+                    return user.name.charAt(0).toUpperCase() + user.name.slice(1);
+        });
+        console.log(users2)
+
+        console.log("---------------------------------")  
+        
+        //sort by name
+
+        var sorted_array = modified_users.slice(0);
+        
+        sorted_array.sort(function(a,b){
+            var x = a.name.toLowerCase();
+            var y = b.name.toLowerCase();
+            return x < y ? -1 : x > y ? 1 : 0
+          });
+        console.log(sorted_array);
+
+        //single dimensional array
+        var arrToConvert = [[0,0,[5,[6,[45,[25]]]],1],[2,3,3],[4,4,5]];
+
+        //using flat
+        var converted_array = arrToConvert.slice(0);
+        converted_array.flat();
+        console.log("Using flat: "+converted_array);
+        
+
+        //recursive method
+        var recur_array=arrToConvert.slice(0);
+        console.log(flattenArray(recur_array));
+
+        function flattenArray(arr){
+            let result=[];
+            for(let i=0;i<arr.length;i++){
+                if(Array.isArray(arr[i])){
+                    result=result.concat(flattenArray(arr[i]));
+                    console.log(result);
+                }
+                else{
+                    result.push(arr[i])
+                }
+            }
+            return result;
+        }
+
+
+        //date functions
+
+        let date = new Date();
+        let day = date.getDay();
+        const days =['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+       console.log(days[day]);
+       
+        let d = new Date("2003-02-07");
+        let bday=date.getDay();
+        console.log("B'day: "+days[bday]);
+
+        //date and day after 20days
+        let currentDate = new Date();
+        let priorDate = currentDate.getDate()+20;
+        currentDate.setDate(priorDate);
+        const newDate = currentDate;
+
+        let dateToFind = newDate.getDate();
+        let monthToFind = newDate.getMonth()+1;
+        if(monthToFind<10){
+            monthToFind = "0"+monthToFind;
+        }
+        let yearToFind = newDate.getFullYear();
+        let dayToFind = newDate.getDay();
+        console.log("Date: "+dateToFind+"/"+monthToFind+"/"+yearToFind +" - "+days[dayToFind]);
+
+        //Current Date and Time line 104
+        console.log("Today : "+days[day]);
+        let hour = date.getHours();
+        if(hour>12){
+            hour=hour-12;
+        }
+        let min = date.getMinutes();
+        let sec= date.getSeconds();
+
+        console.log("Time: "+hour+":"+min+":"+sec);
+
+        //Find Years When Jan 1 is Sunday (2014–2050)
+
+        for(let year=2014;year<=2050;year++){
+            let ny = new Date(year,0,1);
+
+            if(ny.getDay()===0){
+                console.log("1st January is Sunday on : "+year);
+            }
+        }
+
+        //sorting and arrange by First letter
+        let fruits=["kiwi","orange","bannana","sita","apple"];
+        let sorted_fruits = fruits.sort();
+        console.log(sorted_fruits);
+        let obj = {};
+        
+        sorted_fruits.forEach((value)=>{
+             let key = value.slice(0,1).toUpperCase() ;
+             let pairs =value.charAt(0).toUpperCase() + value.slice(1);
+             
+            obj[key]=pairs
+            
+        })
+        console.log(obj);
+
+        //values added to objects
+        let users=["Subi","San","Sam","Ram","Sri"]
+        let fruitsvalue=["1","2","3","4","5"];
+        let obj1={};
+
+        for(let i =0;i<users.length;i++){
+            obj1[fruitsvalue[i]]=users[i]
+        }
+       console.log(obj1);
+        
+      
+    </script>
+</body>
+</html>

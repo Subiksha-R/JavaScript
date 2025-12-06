@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random number</title>
+</head>
+<body>
+    <h4 id="demo"></h4>
+    <script>
+        let random_number = Math.ceil(Math.random()*10);
+        let input = prompt('Guess the number between 1 and 10');
+
+        if(random_number==input){
+            document.getElementById("demo").innerHTML=("Congrats! You won .....My quess is"+random_number+" and yours is "+input);
+        }
+        else{
+            document.getElementById("demo").innerHTML=("Sorry! You loss ..... My quess is "+random_number+" but yours is "+input)
+        }
+    </script>
+</body>
+</html>
